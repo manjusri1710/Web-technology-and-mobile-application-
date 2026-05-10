@@ -1,0 +1,54 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Student Records - JSON Demo</title> 
+    <style> 
+        table, th, td { 
+            border: 1px solid black; 
+            border-collapse: collapse; 
+            padding: 5px; 
+        } 
+        th { 
+            background-color: #f2f2f2; 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+<h2>Student Records</h2> 
+<button onclick="loadStudents()">Load Students</button> 
+<br><br> 
+<table id="studentTable"> 
+    <tr> 
+        <th>ID</th> 
+        <th>Name</th> 
+        <th>Branch</th> 
+        <th>Age</th> 
+    </tr> 
+</table> 
+ 
+<script> 
+function loadStudents() { 
+    fetch("students.json") 
+    .then(response => response.json()) 
+    .then(students => { 
+        let table = document.getElementById("studentTable"); 
+ 
+        // Clear previous rows except header 
+        table.innerHTML = 
+"<tr><th>ID</th><th>Name</th><th>Branch</th><th>Age</th></tr>"; 
+ 
+        students.forEach(student => { 
+            let row = table.insertRow(); 
+            row.insertCell(0).innerHTML = student.id; 
+            row.insertCell(1).innerHTML = student.name; 
+            row.insertCell(2).innerHTML = student.branch; 
+            row.insertCell(3).innerHTML = student.age; 
+        }); 
+    }) 
+    .catch(err => alert("Error loading JSON. Open using a local server, not file:// URL.")); 
+} 
+</script> 
+ 
+</body> 
+</html>

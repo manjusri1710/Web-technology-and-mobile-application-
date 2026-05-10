@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Number to Words</title>
+ <script>
+ function convertToWords() {
+ var num = document.getElementById("number").value;
+ // Validation
+ if (num === "") {
+ alert("Please enter a number");
+ return;
+ }
+ if (!/^[0-9]+$/.test(num)) {
+ alert("Only numbers are allowed");
+ return;
+ }
+ if (num.length > 3) {
+ alert("Enter a number between 0 and 999 only");
+ return;
+ }
+ num = parseInt(num);
+ var ones = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+ var teens = ["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen",
+ "Sixteen","Seventeen","Eighteen","Nineteen"];
+ var tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+ var words = "";
+ if (num >= 100) {
+ words += ones[Math.floor(num / 100)] + " Hundred ";
+ num = num % 100;
+ }
+ if (num >= 10 && num <= 19) {
+ words += teens[num - 10];
+ } else if (num >= 20) {
+ words += tens[Math.floor(num / 10)] + " ";
+ words += ones[num % 10];
+ } else if (num > 0) {
+ words += ones[num];
+ }
+ document.getElementById("output").innerHTML = words;
+ }
+ </script>
+</head>
+<body>
+<h2>Number to Words (0 to 999)</h2>
+Enter Number:
+<input type="text" id="number">
+<br><br>
+<input type="button" value="Convert" onclick="convertToWords()">
+<h3>Output:</h3>
+<p id="output"></p>
+</body>
+</html>

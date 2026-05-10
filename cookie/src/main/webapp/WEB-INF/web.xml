@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+ version="3.1">
+
+	 <servlet>
+		 <servlet-name>PreferenceServlet</servlet-name>
+		 <servlet-class>cookie.PreferenceServlet</servlet-class>
+	 </servlet>
+
+	 <servlet-mapping>
+		 <servlet-name>PreferenceServlet</servlet-name>
+		 <url-pattern>/preferences</url-pattern>
+	 </servlet-mapping>
+
+</web-app>
